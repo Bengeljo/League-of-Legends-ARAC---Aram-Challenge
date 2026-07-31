@@ -152,6 +152,7 @@ async function fetchChampionCatalog(patchVersion) {
   const rawChampions = Object.values(payload.data ?? {});
 
   return rawChampions
+    .filter((champion) => !champion.id.includes("_"))
     .map((champion) => ({
       id: champion.id,
       key: Number(champion.key),
